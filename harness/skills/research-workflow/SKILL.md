@@ -21,6 +21,8 @@ Delegate a collection batch only when its parts are genuinely independent, input
 
 Check definitions, population and denominator, period, units, transformations, source quality, methodology, contradictions, missing evidence, and alternative interpretations. Recompute important numbers with deterministic tools when practical.
 
+When credible sources conflict, compare what they measured before choosing one. For a measurement, prefer the underlying data and documented method. For a status that may have changed, prefer the most recent authoritative update. If definitions or populations cannot be aligned, show the figures with their respective bases and explain which conclusion remains open.
+
 ## R3 - Synthesize
 
 Synthesize the evidence into an answer to the user’s question. Seek an independent review only when it is requested or a consequential unresolved issue warrants it under the active delegation rules. Supply the relevant evidence and question; do not repeat the whole search.

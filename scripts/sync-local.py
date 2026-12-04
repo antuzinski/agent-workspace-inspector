@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ('clear-writing', 'code-workflow', 'decision-review', 'product-work',
           'research-workflow', 'visual-review-page')
 
-def export(source):
+def export(source, skills_dir):
     policy = (source / 'AGENTS.md').read_text(encoding='utf-8-sig')
     policy = policy.split('\n## GitHub synchronization')[0].rstrip() + '\n'
     policy = re.sub(r'- Use Unsnooze for a recovery checkpoint when needed\..*?checkpoint save --stdin`\n',
@@ -19,7 +19,7 @@ def export(source):
     files = {'harness/AGENTS.md': policy.encode('utf-8'),
              'harness/claude/CLAUDE.md': policy.replace('# Codex working policy', '# Claude working policy').encode('utf-8')}
     for name in SKILLS:
-        folder = source / 'skills' / name
+        folder = skills_dir / name
         if not (folder / 'SKILL.md').is_file():
             raise FileNotFoundError(folder / 'SKILL.md')
         for path in folder.rglob('*'):
@@ -29,10 +29,18 @@ def export(source):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--codex-home', type=Path, default=Path(os.environ.get('CODEX_HOME', Path.home() / '.codex')))
+    parser.add_argument('--codex-home', type=Path, help='Directory containing the source AGENTS.md')
+    parser.add_argument('--skills-dir', type=Path, help='Skills source directory (defaults to ~/.agents/skills, or CODEX_HOME/skills for a legacy layout)')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    files = export(args.codex_home)
+    codex_home = args.codex_home or Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
+    skills_dir = args.skills_dir
+    if skills_dir is None:
+        personal = Path.home() / '.agents' / 'skills'
+        skills_dir = codex_home / 'skills'
+        if args.codex_home is None and all((personal / name / 'SKILL.md').is_file() for name in SKILLS):
+            skills_dir = personal
+    files = export(codex_home, skills_dir)
     changes = []
     for relative, content in files.items():
         target = ROOT / relative

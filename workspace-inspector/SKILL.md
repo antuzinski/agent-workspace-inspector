@@ -14,11 +14,15 @@ Use a full repository checkout: the payload is in `harness/`, alongside this ski
 
 ## Apply
 
+- Codex user scope: merge into `$CODEX_HOME/AGENTS.md` (defaults to `~/.codex/AGENTS.md`) and install skills in `~/.agents/skills`. For one project, use its `AGENTS.md` and `.agents/skills`. Check for an active `AGENTS.override.md` before merging.
+- Claude Code user scope: use `~/.claude/CLAUDE.md` and `~/.claude/skills`. For one project, use `CLAUDE.md` and `.claude/skills`.
+- For explicitly selected Codex roles, install the relevant TOML under `$CODEX_HOME/agents` or the project's `.codex/agents`. Prefer Sol for independent review and Astra for architecture or substantial uncertainty when available. Honor explicit model choices.
+
 Read the selected rules and skills. Merge `harness/AGENTS.md` into Codex instructions or `harness/claude/CLAUDE.md` into Claude instructions. Copy selected folders from `harness/skills/` into the target skill directory. Preserve unrelated settings, project requirements, selected models and user edits; save originals before replacing files.
 
 Do not install runtime guards, telemetry, routing gates, custom output caps, manual compaction thresholds or JEV. When replacing an older version, remove only its configured limits and hook registrations. Existing Unsnooze recovery is separate; do not uninstall it. Optional roles in `harness/agents/` require supported models and explicit delegation, not mandatory routing.
 
-Validate changed files and references. Report applied changes and activation that still needs a fresh session. File presence does not prove activation.
+Validate changed files and references. In a fresh session for the intended project, check that the client discovers each selected skill and loads the intended rules. If the client cannot be restarted or queried, report file installation and the pending activation check separately.
 
 ## Maintain
 
