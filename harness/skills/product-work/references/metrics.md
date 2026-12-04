@@ -4,6 +4,8 @@ Define each decision-relevant metric precisely: what is counted, eligible popula
 
 For cohorts, use a stable cohort unit and period (for example, accounts acquired in a month), and compare like-for-like ages and windows. State inclusion rules, sample size, and censoring or incomplete observation where relevant. Do not compare a mature cohort with a partially observed one as if both were complete.
 
+Example: measure day-30 return on day 40. An early cohort of 100 accounts has 25 day-30 returns. A later cohort of 60 accounts is only 10 days old. Report 25/100 = 25% among eligible accounts and mark the 60 as not yet observable. Dividing by 160 would count accounts that had no chance to return on day 30.
+
 Use explicit formulas with the user's actual definitions. Common forms include:
 
 - **Gross profit per customer-period** = revenue per customer-period − allocated cost of goods or services sold per customer-period. Specify the accounting allocation; this is not necessarily the same as variable cost.
