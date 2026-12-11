@@ -9,7 +9,7 @@
 | [workspace-inspector](workspace-inspector/SKILL.md) | Применение и обновление конфигурации; прежнее имя сохранено |
 | [harness/AGENTS.md](harness/AGENTS.md) | Переносимая версия действующих правил Codex |
 | [harness/claude/CLAUDE.md](harness/claude/CLAUDE.md) | Те же общие правила для Claude Code |
-| [harness/skills](harness/skills) | clear-writing, code-workflow, decision-review, final-answer-review, product-work, research-workflow, visual-review-page |
+| [harness/skills](harness/skills) | clear-writing, code-workflow, completion-review, decision-review, final-answer-review, product-work, research-workflow, visual-review-page |
 | [harness/agents](harness/agents) | Необязательные роли; поддержка моделей зависит от клиента |
 | [scripts/sync-local.py](scripts/sync-local.py) | Обновление снимка из локальной установки |
 
@@ -30,6 +30,6 @@ python scripts/sync-local.py
 python scripts/sync-local.py --check
 ```
 
-При необходимости задайте `--codex-home PATH`. Экспортируются шесть перечисленных навыков и правила без личных путей. Новые общие навыки добавляйте в список экспорта осознанно. Роли поддерживаются отдельно; скрипт не меняет выбор модели. Проверьте diff, ссылки и метаданные, затем создайте коммит и отправьте его в GitHub. Личные данные, аналитические отчёты и резервные копии не публикуются.
+При необходимости задайте `--codex-home PATH`. Экспортируются перечисленные навыков и правила без личных путей. Новые общие навыки добавляйте в список экспорта осознанно. Роли поддерживаются отдельно; скрипт не меняет выбор модели. Проверьте diff, ссылки и метаданные, затем создайте коммит и отправьте его в GitHub. Личные данные, аналитические отчёты и резервные копии не публикуются.
 
 Обновление выполняется во время работы над настройками, а не фоновой службой. Для отката используйте оригиналы или историю Git. Совпадение файлов не доказывает активацию в новом клиенте.

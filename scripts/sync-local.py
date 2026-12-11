@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ('clear-writing', 'code-workflow', 'decision-review', 'final-answer-review', 'product-work',
+SKILLS = ('clear-writing', 'code-workflow', 'completion-review', 'decision-review', 'final-answer-review', 'product-work',
           'research-workflow', 'visual-review-page')
 
 def export(source):

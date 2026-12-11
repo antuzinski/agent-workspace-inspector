@@ -26,7 +26,7 @@
 - visualize: визуализация внутри чата по запросу либо когда количественные, пространственные или динамические отношения трудно объяснить текстом, таблицей или статичной схемой. Не запускай оба визуальных навыка автоматически. При недоступном формате дай полноценный доступный результат и назови ограничение.
 
 ## Final answer review
-- In Codex, once the final chat reply is drafted and before sending it, apply the separate final-answer-review skill to all assistant-written English and Russian prose, including short replies. Finish the task and verify results first. Keep the review internal.
+- In Codex, apply the separate completion-review skill before every final reply. Then, once the final chat reply is drafted and before sending it, apply the separate final-answer-review skill to all assistant-written English and Russian prose, including short replies. Finish the task and verify results first. Keep the review internal.
 
 ## Context and agents
 - Do not impose custom token, tool-call, tool-result or report-length ceilings, mandatory routing packets, or routine telemetry. An explicit user budget still applies. Select relevant data without truncating evidence needed to complete the task.
