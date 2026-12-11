@@ -9,7 +9,7 @@
 | [workspace-inspector](workspace-inspector/SKILL.md) | Применение и обновление конфигурации; прежнее имя сохранено |
 | [harness/AGENTS.md](harness/AGENTS.md) | Переносимая версия действующих правил Codex |
 | [harness/claude/CLAUDE.md](harness/claude/CLAUDE.md) | Те же общие правила для Claude Code |
-| [harness/skills](harness/skills) | clear-writing, code-workflow, decision-review, product-work, research-workflow, visual-review-page |
+| [harness/skills](harness/skills) | clear-writing, code-workflow, decision-review, final-answer-review, product-work, research-workflow, visual-review-page |
 | [harness/agents](harness/agents) | Необязательные роли; поддержка моделей зависит от клиента |
 | [scripts/sync-local.py](scripts/sync-local.py) | Обновление снимка из локальной установки |
 
