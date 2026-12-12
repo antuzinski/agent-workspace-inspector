@@ -1,6 +1,6 @@
 ---
 name: final-answer-review
-description: Check a completed English or Russian Codex chat reply for AI clichés immediately before sending it. Apply clear-writing with targeted edits that preserve meaning, evidence, and the requested voice.
+description: Review English or Russian Codex replies after completed work or complex questions. Apply clear-writing while preserving meaning, evidence and voice.
 ---
 
 # Final answer review

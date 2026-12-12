@@ -1,6 +1,6 @@
 ---
 name: completion-review
-description: Check whether the user's goal has been met and the draft answer gives a usable conclusion before sending any final Codex reply.
+description: Check completed work or a complex answer against the user’s goal before sending the final Codex reply.
 ---
 
 # Completion review
