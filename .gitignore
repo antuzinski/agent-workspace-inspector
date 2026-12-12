@@ -5,3 +5,5 @@ Thumbs.db
 .unsnooze/
 __pycache__/
 *.pyc
+
+node_modules/
