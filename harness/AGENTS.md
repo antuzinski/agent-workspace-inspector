@@ -34,7 +34,8 @@
 - Если шагов со стороны пользователя и запросов на одобрение нет, явно укажи это. Не оставляй следующий шаг подразумеваемым.
 
 ## Final answer review
-- For brief, straightforward questions, check internally that the reply answers the question clearly. For completed work or complex answers, apply completion-review, then final-answer-review to the drafted English or Russian reply. Keep both checks internal and reuse instructions already read.
+- Before every final reply, including short answers, run the completion-review checklist first, then the final-answer-review checklist on the finished draft. For any Russian prose, also complete every item in clear-writing/references/ru.md. Reuse loaded instructions. Keep checks internal unless asked.
+- Resolve each applicable item before sending. If blocked, report the verified limit and what remains. After substantive edits repeat both checks. Preserve exact-output requests.
 
 ## Context and agents
 - Do not impose custom token, tool-call, tool-result or report-length ceilings, mandatory routing packets, or routine telemetry. An explicit user budget still applies. Select relevant data without truncating evidence needed to complete the task.
