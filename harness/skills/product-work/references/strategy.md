@@ -9,4 +9,4 @@ Choose the next action from the product's actual stage and uncertainty; the stag
 
 Separate facts from predictions and state what observation could change the recommendation. Avoid universal numerical thresholds for retention, survey response, or growth: use product-specific baselines, evidence, and constraints. Simulated interviews or personas can help generate questions but are not evidence of actual customer behavior.
 
-A useful strategy output may be a concise choice with rationale, alternatives, key assumption, and next test. Add detail only when it changes the decision.
+For integrations, distinguish what the vendor sells, what the API exposes, what the contract permits, and what works in the target environment. Compare feasible options, including doing without the integration, against the user's timeline, costs, and expected benefit. Identify the smallest test that could change the choice.

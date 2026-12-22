@@ -9,7 +9,7 @@ Evaluate arguments and proposals fairly, using the same standards for the user's
 
 ## Frame the question
 
-Identify the claim, proposal, or decision under review and the user's goal and constraints. Separate empirical claims, predictions, logical inferences, and value preferences. Ask only for missing information that could materially change the assessment; otherwise state assumptions.
+Identify the decision, the user's goal, and the constraints. For negotiations, test the proposal from each side. What does each party gain? What could they do instead? What is their strongest objection? Identify what the user can offer, what to ask for in return, and which commitments to avoid.
 
 ## Test the reasoning
 
