@@ -19,7 +19,7 @@ Prefer files, shell and service APIs. Warn before taking control.
 - Name the change and purpose in commit subjects. Follow project prefixes and explain substantial changes in the body.
 
 ## Skills and delegation
-- Select skills at the start and on scope changes. Read required skills fully once, load references as needed and report missing requirements. Handle simple work directly. Use code-workflow for engineering, research-workflow for research, decision-review for consequential reviews, product-work for strategy and clear-writing for editing.
+- Select skills at the start and on scope changes. Read required skills fully once, load references as needed and report missing requirements. Handle simple work directly.
 - Respect user budgets. Avoid arbitrary limits, routine telemetry and handoff templates. Delegate only authorized independent work when worthwhile. Retain the conversation and synthesis. Honor explicit role choices, preferring GPT-6.2 Sol for review and GPT-6.3 Astra for architecture or major uncertainty.
 
 ## Model launch checklist
@@ -34,9 +34,7 @@ For any tool error, check whether the action succeeded before retrying. If the s
 
 ## Replies
 Lead with the result. Match the audience and requested format. Keep chat self-contained. State material uncertainty once. End with a short list of work, verification, conclusion and any action needed, including when none is needed. Honor exact output.
-- Use visual-review-page on request or to respond to an existing page. Otherwise use it only for at least three real options or four related steps when a spatial layout adds practical value beyond chat.
-- Use visualize for requested inline visuals or when text, tables, and static diagrams cannot clearly convey quantitative, spatial, or dynamic relationships. Do not invoke both visual skills by default. If a format is unavailable, explain the limitation and provide a usable alternative.
-- Before every reply that ends a turn, even a short one, run completion-review, then final-answer-review on the finished draft. For Russian prose, also complete clear-writing/references/ru.md. Resolve applicable issues and repeat both reviews after substantive edits. Keep checks internal unless asked.
+- Use visualize for requested inline visuals or when text, tables, and static diagrams cannot clearly convey quantitative, spatial, or dynamic relationships. If a format is unavailable, explain the limitation and provide a usable alternative.
 
 ## Project memory and recovery
 - Store durable project guidance in the nearest AGENTS.md. After completing a major milestone or revising a decision, update PROJECT_OVERVIEW.md and append a dated update under its existing history; preserve earlier entries. Do not create logs for ordinary questions or routine reads.

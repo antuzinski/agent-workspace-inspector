@@ -1,5 +1,6 @@
 from decimal import Decimal as D
 from pathlib import Path
+import re
 import runpy
 import sys
 import shutil
@@ -9,15 +10,20 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sync = runpy.run_path(str(ROOT / "scripts/sync-local.py"))
-skills = ROOT / "harness/skills"
-metrics = runpy.run_path(str(skills / "product-work/scripts/metrics.py"))
-Fields = runpy.run_path(str(skills / "visual-review-page/scripts/serve.py"))["AnswerFields"]
+metrics = runpy.run_path(str(ROOT / "harness/tools/product-work/metrics.py"))
+Fields = runpy.run_path(str(ROOT / "harness/tools/visual-review-page/serve.py"))["AnswerFields"]
 
 
 class ExportTests(unittest.TestCase):
     def setUp(self):
         self.files = sync["export"](ROOT / "harness")
-        self.key = "harness/skills/code-workflow/SKILL.md"
+        self.key = 'harness/' + sorted(sync['PAYLOAD'])[0]
+
+    def test_documentation_links(self):
+        for name in ("README.md", "README.en.md"):
+            for target in re.findall(r"\]\(([^)# ]+)", (ROOT / name).read_text(encoding="utf8")):
+                if "://" not in target:
+                    self.assertTrue((ROOT / target).exists(), (name, target))
 
     def test_policies(self):
         for key in ("harness/AGENTS.md", "harness/claude/CLAUDE.md"):
@@ -25,8 +31,13 @@ class ExportTests(unittest.TestCase):
             self.assertNotIn(b"## GitHub synchronization", self.files[key])
 
     def test_malformed_skill(self):
-        for data in (b"no metadata", self.files[self.key] + b"\n[bad](missing.md)",
-                     self.files[self.key] + b"\n/home/private/example"):
+        self.key = "harness/skills/sample/SKILL.md"
+        valid = b"---\nname: sample\ndescription: Test\n---\n"
+        payload = sync["PAYLOAD"]
+        payload.add("skills/sample/SKILL.md")
+        self.addCleanup(payload.remove, "skills/sample/SKILL.md")
+        sync["check_payload"]({**self.files, self.key: valid})
+        for data in (b"no metadata", valid + b"[bad](missing.md)", valid + b"/home/private/example"):
             with self.subTest(data=data[:10]), self.assertRaises(ValueError):
                 sync["check_payload"]({**self.files, self.key: data})
 
@@ -37,7 +48,7 @@ class ExportTests(unittest.TestCase):
             with (source / "AGENTS.md").open("a", encoding="utf8") as policy:
                 policy.write("\n## GitHub synchronization\n/home/private/example")
             self.assertEqual(sync["export"](source), self.files)
-            (source / "skills/code-workflow/backup.txt").write_text("private")
+            (source / Path(self.key).relative_to("harness").parent / "backup.txt").write_text("private")
             with self.assertRaises(ValueError):
                 sync["export"](source)
 
@@ -51,7 +62,7 @@ class ExportTests(unittest.TestCase):
 
 class SkillTests(unittest.TestCase):
     def test_fields(self):
-        Fields().feed((skills / "visual-review-page/assets/page.html").read_text(encoding="utf8"))
+        Fields().feed((ROOT / "harness/tools/visual-review-page/page.html").read_text(encoding="utf8"))
         field = '<div class="answer optional" data-id="a"></div>'
         Fields().feed(field)
         for markup in (field * 2, '<div class="answer">', '<div class="answer" data-id=" ">'):
