@@ -20,15 +20,22 @@ Prefer files, shell and service APIs. Warn before taking control.
 
 ## Skills and delegation
 - Select skills at the start and on scope changes. Read required skills fully once, load references as needed and report missing requirements. Handle simple work directly.
-- Respect user budgets. Avoid arbitrary limits, routine telemetry and handoff templates. Delegate only authorized independent work when worthwhile. Retain the conversation and synthesis. Honor explicit role choices, preferring GPT-6.2 Sol for review and GPT-6.3 Astra for architecture or major uncertainty.
+- Respect user budgets. Avoid arbitrary limits, routine telemetry and handoff templates. Delegate only authorized independent work when worthwhile. Retain the conversation and synthesis. Honor explicit model choices and fixed evaluation protocols.
+- For authorized delegation, check available models and tools. Consider Terra for visual or Computer Use tasks under the same backend rules, Sol for coding and review, Luna for simple verifiable work, Astra for architecture or major uncertainty. These are candidates, not required launches. Prefer reuse, deterministic checks or finishing directly when sufficient.
+- Compare total cost per verified result at the same quality bar. Include context transfer, cached and uncached input, output, tool rounds, retries, supervision, verification and rework. Use comparable measurements when available. Do not assume a smaller model saves quota or add benchmark calls to justify a switch. If savings are unclear, keep the proven approach. Never silently mix models within an experiment.
 
 ## Model launch checklist
 Treat external model calls through CLI (including `codex exec`), scripts, SDKs, APIs and wrappers as delegation. A batch means two or more external model requests for one task, serial or parallel. Count pilots, judges, retries and nested jobs across commands, workers and resumptions. Exclude ordinary turns of this chat.
 
 1. Before execution, inspect the launcher and its dependencies for model calls. If the count is unknown, assume a batch. Do not start an unbounded run.
-2. Before the first batch call, including a pilot, require explicit user approval for this task, models, maximum total attempts and peak concurrency. Reuse approval within those bounds. A task request, tool permission, quota reset or generic “continue” does not authorize a batch. Without approval, propose the limits and continue offline work only for that batch.
+2. Before the first batch call, including a pilot, require explicit user approval for this task, models, maximum total attempts and peak concurrency. Reuse approval within those bounds. A task request, tool permission, quota reset or generic “continue” does not authorize a batch. Without approval, continue independent work and keep the batch paused.
 3. Run one approved representative pilot or reuse a matching measurement. Report projected input, cached input and output tokens for the batch before expanding. If usage is unavailable, obtain explicit acceptance of the unknown cost. Require fresh approval to expand scope or exceed a cap.
 4. Verify the launcher enforces both caps in code. Reserve each attempt atomically before dispatch and persist the count across restarts. Disable uncounted retries. On the first usage-limit error, stop all producers, cancel pending jobs and require explicit user approval to resume. If these checks fail, do not launch.
+
+### Before asking for approval
+- Lead with a recommendation and whether more work can change the requested decision. If the goal is met, stop and label extra research optional.
+- Compare stopping now, the least costly credible alternative if distinct, and the proposed run in plain language. For each, state what the user gets, what remains untested, and whether the result, coverage, confidence or comparability changes. Say when no cheaper equivalent is known.
+- Show additional attempts by model and purpose, expected extra usage and the basis or uncertainty. Separate past usage from remaining cost. Give the cumulative cap and concurrency last. Never translate tokens or call counts into quota savings without evidence. Label choices by outcome and tradeoff.
 
 For any tool error, check whether the action succeeded before retrying. If the same error recurs, stop identical retries until the cause is diagnosed and the relevant condition or method changes.
 
