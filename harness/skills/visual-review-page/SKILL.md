@@ -65,18 +65,16 @@ core idea; for analysis, give the finding and evidence; for a plan, give the goa
 
 Use sections and visuals that fit the subject. Use now/after, recommendation, questions, answer fields,
 "Not doing", and collapsed evidence only when they add useful information. Each actual decision gets
-its own question and answer field; give fields stable `data-id` values.
+its own question and answer field.
 
 ## Build and open
 
 1. Create a page folder inside the current project next to the task's work files, so a later
    session can find it. Copy [page.html](assets/page.html) there as `index.html` and media into
    `v/`. Do not commit page folders unless the user asks.
-2. Write the content as HTML using the template's components; give each answer field a stable
-   `data-id` that never changes or repeats across rounds. Translate the UI labels and page text into
+2. Write the content as HTML using the template's components; keep each field's `data-id` stable across rounds. Translate the UI labels and page text into
    the user's language.
-3. Start the server using the command-execution tool and open its printed URL in the runtime's
-   built-in browser. On Windows use `py -3`; on macOS/Linux use `python3`:
+3. Start the server using the command-execution tool and open its printed URL through the authorized browser. On Windows use `py -3`; on macOS/Linux use `python3`:
 
    ```powershell
    py -3 <skill-dir>\scripts\serve.py <page-folder>

@@ -9,6 +9,7 @@ Everything else is served as static files from PAGE_DIR.
 """
 
 import argparse
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -37,6 +38,20 @@ def write_answers(path, answers):
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(answers, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)
+
+
+class AnswerFields(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if 'answer' in (values.get('class') or '').split():
+            key = (values.get('data-id') or '').strip()
+            if not key or key in self.ids:
+                raise ValueError('Missing or duplicate answer data-id')
+            self.ids.add(key)
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -146,6 +161,11 @@ def main():
     page_dir = os.path.abspath(args.page_dir)
     if not os.path.isfile(os.path.join(page_dir, "index.html")):
         parser.error(f"no index.html in {page_dir}")
+
+    with open(os.path.join(page_dir, 'index.html'), encoding='utf-8') as page:
+        fields = AnswerFields()
+        fields.feed(page.read())
+        fields.close()
 
     handler = partial(Handler, directory=page_dir, answers_path=os.path.join(page_dir, "answers.json"))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
