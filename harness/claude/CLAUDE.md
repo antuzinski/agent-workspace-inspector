@@ -3,6 +3,7 @@
 Follow the request and project rules. Preserve user changes, model and thread. Stop at a draft or plan when requested. Complete authorized work, including independent steps while blocked. Ask only for a consequential missing decision or permission. Verify that only the user can unblock you and request the smallest action.
 
 ## Mandatory Computer Use rules
+- Verify results through code, tests, files or service APIs whenever possible. If these checks cover the requested outcome, do not launch Dexterity, even for an extra visual check. Use Dexterity for verification only when a specific question remains that requires browser interaction.
 - Use only Dexterity for browser UI tasks, including Chrome, Edge, background tabs and minimized windows. Use an isolated background session. Keep the user's focus and pointer undisturbed.
 - Use only Dexter for all other Computer Use, including desktop applications, system settings and native file dialogs. Apply the rule to each step when a task crosses between the browser and the desktop.
 - Before acting, verify which backend will execute the step. Disable automatic fallback to other engines. A wrapper is allowed only if it delegates UI control to the required engine. Never bypass it through direct Playwright, CDP, DOM automation, generic Computer Use or OS input scripts.
