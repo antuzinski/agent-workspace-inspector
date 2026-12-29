@@ -12,7 +12,7 @@ python scripts/setup.py apply
 python scripts/setup.py check
 ```
 
-This installs the [Codex policy](harness/AGENTS.md), [three roles](harness/agents), two helpers and three skills for [editing](harness/skills/clear-writing/SKILL.md), [product decisions](harness/skills/product-work/SKILL.md) and [setup](harness/skills/codex-setup/SKILL.md). Role models require client support. Verify skill discovery in a new chat.
+This installs the [Codex policy](harness/AGENTS.md), [three roles](harness/agents), two helpers and four skills for [batch processing and context management](harness/skills/efficient-execution/SKILL.md), [editing](harness/skills/clear-writing/SKILL.md), [product decisions](harness/skills/product-work/SKILL.md) and [setup](harness/skills/codex-setup/SKILL.md). Role models require client support. Verify skill discovery in a new chat.
 
 Check exits with 0 for a match, 1 for differences or 2 for conflicts. Conflicts block all writes. Review and save your local edits before resolving conflicts. Setup does not prune extra files. Use `python scripts/setup.py rollback ID` with the printed backup ID. Changes made after installation block rollback.
 

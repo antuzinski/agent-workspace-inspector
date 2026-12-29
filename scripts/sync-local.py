@@ -14,6 +14,8 @@ PAYLOAD = {
     'skills/clear-writing/references/ru.md',
     'skills/codex-setup/SKILL.md',
     'skills/codex-setup/agents/openai.yaml',
+    'skills/efficient-execution/SKILL.md',
+    'skills/efficient-execution/agents/openai.yaml',
     'skills/product-work/SKILL.md',
     'skills/product-work/references/domain-language.md',
     'skills/product-work/references/market.md',

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Efficient Execution"
+  short_description: "Reduce repeated calls and keep large inputs manageable"
+
+policy:
+  allow_implicit_invocation: true
