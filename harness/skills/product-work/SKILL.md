@@ -9,7 +9,7 @@ Use only the domain guidance needed for the request. This skill complements the 
 
 Separate observed evidence from assumptions, interpretation, and recommendations. Mark unknowns plainly. Do not present synthetic interviews, illustrative scenarios, or model-generated examples as customer evidence. Do not invent market counts, prices, rates, targets, or benchmark values; calculate from supplied or sourced inputs and show assumptions and uncertainty.
 
-Start with the decision. Distinguish understanding a customer job, choosing a test, proposing a pilot and committing to build. Use the strongest feasible alternative, including the current workflow. Say what evidence could reverse the recommendation. A document review or a proposed framework does not imply permission to rescore records or change a roadmap.
+Start with the question the user is asking. For implementation research, lead with the workflow, technical detail, attempts and outcome. Assess demand, pilots or build priorities only when in scope. For product decisions distinguish understanding a customer job, choosing a test, proposing a pilot and committing to build. Use the strongest feasible alternative, including the current workflow. Say what evidence could reverse the recommendation. A document review or a proposed framework does not imply permission to rescore records or change a roadmap.
 
 Load selectively:
 - For customer discovery, interview synthesis, segmentation or a switch between solutions, read [references/discovery.md](references/discovery.md).
