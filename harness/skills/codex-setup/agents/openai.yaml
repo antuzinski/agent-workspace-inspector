@@ -1,0 +1,7 @@
+interface:
+  display_name: "Codex Setup"
+  short_description: "Install and compare Codex settings across devices"
+  default_prompt: "Use $codex-setup to compare this device with the shared setup and explain any differences."
+
+policy:
+  allow_implicit_invocation: true

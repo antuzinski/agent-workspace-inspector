@@ -2,7 +2,23 @@
 
 [Русский](README.md)
 
-Back up your current settings. Merge the [Codex](harness/AGENTS.md) or [Claude Code](harness/claude/CLAUDE.md) policy into your client instructions. Preserve local requirements and model choices. [Optional roles](harness/agents) require client support.
+## Install for Codex
+
+Use Git and Python 3.10 or later. From the checkout run
+
+```sh
+python scripts/setup.py check
+python scripts/setup.py apply
+python scripts/setup.py check
+```
+
+This installs the [Codex policy](harness/AGENTS.md), [three roles](harness/agents), two helpers and three skills for [editing](harness/skills/clear-writing/SKILL.md), [product decisions](harness/skills/product-work/SKILL.md) and [setup](harness/skills/codex-setup/SKILL.md). Role models require client support. Verify skill discovery in a new chat.
+
+Check exits with 0 for a match, 1 for differences or 2 for conflicts. Conflicts block all writes. Review and save your local edits before resolving conflicts. Setup does not prune extra files. Use `python scripts/setup.py rollback ID` with the printed backup ID. Changes made after installation block rollback.
+
+The default is CODEX_HOME or ~/.codex. To isolate a test use `--codex-home PATH/.codex`. For a trusted private bundle add `--personal PATH` to check and apply. The installer verifies payload files against SHA-256 in manifest.json. Targets are skills, tools and the adjacent .agents/skills folder. For a home with a custom name, .agents lives inside it. Backups and tracking data stay in .codex-setup. The installer leaves credentials, config.toml and history alone.
+
+Back up your instructions and manually merge the [Claude Code policy](harness/claude/CLAUDE.md) if needed.
 
 ## Standalone tools
 

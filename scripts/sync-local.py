@@ -7,7 +7,19 @@ import re
 from portable import validate_text
 
 ROOT = Path(__file__).resolve().parents[1]
+ROLES = {'agents/' + name + '.toml' for name in ('astra-architect', 'luna-worker', 'sol-reviewer')}
 PAYLOAD = {
+    'skills/clear-writing/SKILL.md',
+    'skills/clear-writing/references/en.md',
+    'skills/clear-writing/references/ru.md',
+    'skills/codex-setup/SKILL.md',
+    'skills/codex-setup/agents/openai.yaml',
+    'skills/product-work/SKILL.md',
+    'skills/product-work/references/domain-language.md',
+    'skills/product-work/references/market.md',
+    'skills/product-work/references/metrics.md',
+    'skills/product-work/references/questionnaire.md',
+    'skills/product-work/references/strategy.md',
     'tools/product-work/metrics.py',
     'tools/visual-review-page/page.html',
     'tools/visual-review-page/serve.py',
@@ -32,16 +44,26 @@ def check_payload(files):
                     raise ValueError(f'Broken local reference in {key}')
 
 
-def export(source):
-    if (source / 'AGENTS.md').is_symlink():
-        raise ValueError('Linked export source')
-    policy = (source / 'AGENTS.md').read_text(encoding='utf-8-sig')
+def portable_policy(policy):
     policy = policy.split('\n## GitHub synchronization')[0].rstrip() + '\n'
     policy = re.sub(r'- Use Unsnooze for a recovery checkpoint when needed\..*?checkpoint save --stdin`\n',
         '- If a recovery tool is installed, use its local checkpoint command when needed. Do not copy another machine\'s paths.\n',
         policy, flags=re.S)
+    return policy
+
+
+def export(source):
+    if (source / 'AGENTS.md').is_symlink():
+        raise ValueError('Linked export source')
+    policy = (source / 'AGENTS.md').read_text(encoding='utf-8-sig')
+    policy = portable_policy(policy)
     files = {'harness/AGENTS.md': policy.encode('utf-8'),
              'harness/claude/CLAUDE.md': policy.replace('# Codex working policy', '# Claude working policy').encode('utf-8')}
+    for key in sorted(ROLES):
+        role = source / key
+        if role.is_symlink() or role.parent.is_symlink() or role.resolve().parent != source.resolve() / 'agents':
+            raise ValueError(f'Linked role: {key}')
+        files['harness/' + key] = role.read_bytes()
     for group, name in sorted({tuple(key.split('/')[:2]) for key in PAYLOAD}):
         parent = source / group
         folder = parent / name
