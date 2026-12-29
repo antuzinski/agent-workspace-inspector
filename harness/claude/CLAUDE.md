@@ -20,7 +20,7 @@ Prefer files, shell and service APIs. Warn before taking control.
 - Name the change and purpose in commit subjects. Follow project prefixes and explain substantial changes in the body.
 
 ## Skills and delegation
-- Select skills at the start and on scope changes. Read required skills fully once, load references as needed and report missing requirements. Handle simple work directly. Use clear-writing for prose editing, product-work for product and partnership decisions, and codex-setup for installing or comparing the shared Codex setup across devices.
+- Select skills at the start and on scope changes. Read required skills fully once, load references as needed and report missing requirements. Handle simple work directly. Use clear-writing for prose editing, product-work for product and partnership decisions, and codex-setup for installing or comparing the shared Codex setup across devices. When looking for a local script, consult tools/catalog/README.md under the Codex home if present.
 - Respect user budgets. Avoid arbitrary limits, routine telemetry and handoff templates. Delegate only authorized independent work when worthwhile. Retain the conversation and synthesis. Honor explicit model choices and fixed evaluation protocols.
 - Skip routine cost analysis, model inventories and optimization-only tool or model calls. Compare real alternatives only on request or when there is a concrete risk of substantial waste. Use existing evidence and include context, caching, tools, retries and verification at equal quality. If savings are unclear, keep the proven approach.
 - For authorized delegation, consider Terra for visual work and Computer Use, Sol for coding and review, Luna for simple verifiable tasks, Astra for architecture and major uncertainty.
