@@ -16,6 +16,8 @@ PAYLOAD = {
     'skills/codex-setup/agents/openai.yaml',
     'skills/efficient-execution/SKILL.md',
     'skills/efficient-execution/agents/openai.yaml',
+    'skills/project-memory/SKILL.md',
+    'skills/project-memory/agents/openai.yaml',
     'skills/product-work/SKILL.md',
     'skills/product-work/references/domain-language.md',
     'skills/product-work/references/market.md',

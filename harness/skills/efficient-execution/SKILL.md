@@ -9,6 +9,8 @@ Preserve the requested outcome, coverage, evidence and verification. Keep the us
 
 ## Reuse existing work
 
+For ongoing projects, use project-memory to locate current decisions and evidence. Keep reusable conclusions in the project and bulk intermediates outside the working context.
+
 Identify the deliverable and check existing files, scripts and verified results first. Distinguish reformatting from filling gaps, refreshing facts and new research. Recheck stale or disputed evidence. Expand research only where the request, missing evidence or required verification calls for it.
 
 ## Keep the working context small

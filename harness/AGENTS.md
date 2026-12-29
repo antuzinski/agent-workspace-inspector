@@ -42,7 +42,8 @@ Lead with the result. Match the audience and requested format. Keep chat self-co
 - Use visualize for requested inline visuals or when text, tables, and static diagrams cannot clearly convey quantitative, spatial, or dynamic relationships. If a format is unavailable, explain the limitation and provide a usable alternative.
 
 ## Project memory and recovery
-- Store durable project guidance in the nearest AGENTS.md. After completing a major milestone or revising a decision, update PROJECT_OVERVIEW.md and append a dated update under its existing history; preserve earlier entries. Do not create logs for ordinary questions or routine reads.
+- Automatically use project-memory for substantial or ongoing project work, including research, product decisions, writing and software, independently of efficient-execution. On resumption read the project index and relevant evidence, then verify current state. Respect read-only and plan-only requests.
+- Keep durable instructions in the nearest AGENTS.md. Reuse the project’s own structure. If missing, establish a short PROJECT_OVERVIEW.md when authorized work begins. At milestones or changed decisions update the current view, preserve previous rationale and append a dated entry under its history. Skip routine logs. Keep recovery records separate.
 - Before a likely interruption, context compaction, or handoff, save one concise checkpoint if it will help resume unfinished work. Include the goal, confirmed facts, artifacts, open issues, next action, and verification steps. Verify actual progress when resuming.
 - If a recovery tool is installed, use its local checkpoint command when needed. Do not copy another machine's paths.
 - Keep recovery records internal; exclude secrets, raw tool dumps and hidden reasoning. Report a failed save. Run diagnostic tracing only to investigate a concrete problem, not as a routine completion requirement.
